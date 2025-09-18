@@ -1,0 +1,68 @@
+﻿@model IEnumerable<AgendaMedica.Models.Paciente>
+
+@{
+	ViewData["Title"] = "Cadastro de Pacientes";
+}
+<div class="container text-light">
+	<h1>Cadastro de <span class="fw-bold">Pacientes</span></h1>
+
+	<p>
+		<a asp-action="Create" class="btn btn-outline-light btn-lg w-25"><i class="bi bi-plus-circle-dotted"></i>Adicionar</a>
+	</p>
+
+	<table class="table table-dark table-striped table-borderless">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.Prontuario)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Nome)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.CPF)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.DataNasc)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Celular)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Email)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.Prontuario)
+					</th>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.Nome)
+					</th>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.CPF)
+					</th>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.DataNasc)
+					</th>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.Celular)
+					</th>
+					<th class="bg-ligth">
+						@Html.DisplayFor(modelItem => item.Email)
+					</th>
+					<th class="bg-ligth">
+						<a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.PacienteId"><i class="bi bi-pencil-square"></i>Editar</a> |
+
+						<a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.PacienteId"><i class="bi bi-trash3-fill"></i>Excluir</a>
+					</th>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
